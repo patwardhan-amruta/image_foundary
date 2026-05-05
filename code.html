@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Image Foundry | Impactful CGI Images for Marketing Success</title>
+    <meta name="description"
+        content="Image Foundry is a CGI agency specialising in impactful CGI images that will supercharge your product and property marketing for success." />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <style>
+        /* ===== RESET & BASE ===== */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+            color: #222;
+            background: #f0efed;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-family: inherit;
+        }
+
+        /* ===== HEADER ===== */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 28px 48px;
+            transition: background 0.4s ease, padding 0.4s ease;
+        }
+
+        .site-header.scrolled {
+            background: #000;
+            padding: 16px 48px;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-logo svg {
+            width: 44px;
+            height: 44px;
+        }
+
+        .header-logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.15;
+        }
+
+        .header-logo-text .brand-name {
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #fff;
+        }
+
+        .header-logo-text .brand-tagline {
+            font-size: 8px;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+
+        .header-phone {
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 1px;
+            background: #000;
+            padding: 14px 20px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+
+        .site-header.scrolled .header-phone {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .burger-btn {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 7px;
+            width: 56px;
+            height: 56px;
+            background: #000;
+            padding: 0;
+            cursor: pointer;
+        }
+
+        .site-header:not(.scrolled) .burger-btn {
+            background: transparent;
+        }
+
+        .burger-btn span {
+            display: block;
+            width: 28px;
+            height: 2px;
+            background: #fff;
+            transition: 0.3s;
+        }
+
+        .contact-btn-fixed {
+            position: fixed;
+            top: 80px;
+            right: 48px;
+            z-index: 99;
+            background: #fff;
+            color: #000;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 18px 32px;
+            border: 1px solid #ddd;
+            opacity: 0;
+            transition: opacity 0.4s ease, top 0.4s ease;
+            pointer-events: none;
+        }
+
+        .contact-btn-fixed.visible {
+            opacity: 1;
+            pointer-events: auto;
+            top: 72px;
+        }
+
+        .site-header.scrolled~.contact-btn-fixed {
+            top: 62px;
+        }
+
+        /* ===== FULLSCREEN NAV OVERLAY ===== */
+        .nav-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: #000;
+            display: flex;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+
+        .nav-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .nav-overlay-left {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 60px 80px;
+        }
+
+        .nav-overlay-right {
+            width: 45%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-overlay-right img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .nav-overlay .close-btn {
+            position: absolute;
+            top: 28px;
+            right: 48px;
+            z-index: 210;
+            color: #fff;
+            font-size: 36px;
+            font-weight: 300;
+            cursor: pointer;
+            background: none;
+            border: none;
+            width: 56px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-main-links {
+            margin-bottom: 40px;
+        }
+
+        .nav-main-links a {
+            display: block;
+            font-size: 42px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: #fff;
+            letter-spacing: 1px;
+            padding: 8px 0;
+            transition: color 0.3s;
+        }
+
+        .nav-main-links a:hover {
+            color: #999;
+        }
+
+        .nav-sub-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .nav-sub-links a {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: rgba(255, 255, 255, 0.5);
+            transition: color 0.3s;
+        }
+
+        .nav-sub-links a:hover {
+            color: #fff;
+        }
+
+        .nav-social {
+            position: absolute;
+            bottom: 40px;
+            left: 80px;
+            display: flex;
+            gap: 24px;
+        }
+
+        .nav-social a {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .nav-social a:hover {
+            color: #fff;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero-bg img,
+        .hero-bg video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: #fff;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(48px, 8vw, 120px);
+            font-weight: 900;
+            line-height: 1;
+            letter-spacing: -2px;
+            text-transform: none;
+            color: #fff;
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 2px;
+        }
+
+        .hero-scroll svg {
+            display: block;
+            margin: 8px auto 0;
+            width: 24px;
+            height: 24px;
+        }
+
+        /* ===== WHITEPAPER BANNER ===== */
+        .whitepaper-banner {
+            background: #1a2744;
+            color: #fff;
+            padding: 60px 48px;
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .whitepaper-banner h2 {
+            font-size: 28px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .whitepaper-banner p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 480px;
+        }
+
+        .whitepaper-items {
+            display: flex;
+            gap: 40px;
+            flex: 1;
+        }
+
+        .whitepaper-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .whitepaper-item .num {
+            font-size: 32px;
+            font-weight: 800;
+            color: rgba(255, 255, 255, 0.2);
+            line-height: 1;
+        }
+
+        .whitepaper-item p {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.5;
+        }
+
+        .whitepaper-cta {
+            background: #fff;
+            color: #000;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 16px 36px;
+            transition: background 0.3s;
+            display: inline-block;
+        }
+
+        .whitepaper-cta:hover {
+            background: #e0e0e0;
+        }
+
+        /* ===== INTRO / WHAT WE DO ===== */
+        .intro-section {
+            background: #f0efed;
+            padding: 100px 48px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .intro-left .label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #999;
+            margin-bottom: 16px;
+        }
+
+        .intro-left .sub-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #999;
+            margin-bottom: 24px;
+        }
+
+        .intro-left h2 {
+            font-size: clamp(40px, 5vw, 72px);
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 0.95;
+            color: #222;
+            letter-spacing: -1px;
+        }
+
+        .intro-left h2 span {
+            display: block;
+            -webkit-text-stroke: 2px #222;
+            color: transparent;
+        }
+
+        .intro-right p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #555;
+            max-width: 520px;
+        }
+
+        .intro-right-image {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .intro-right-image img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+
+        /* ===== WHAT WE DELIVER ===== */
+        .deliver-section {
+            background: #f0efed;
+            padding: 80px 48px;
+        }
+
+        .deliver-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 60px;
+        }
+
+        .deliver-header h2 {
+            font-size: 42px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        .deliver-header p {
+            font-size: 15px;
+            color: #666;
+            max-width: 400px;
+        }
+
+        .deliver-header a {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #222;
+            border-bottom: 2px solid #222;
+            padding-bottom: 4px;
+        }
+
+        .deliver-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .deliver-card {
+            position: relative;
+            background: #222;
+            color: #fff;
+            padding: 40px;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .deliver-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .deliver-card h3 {
+            font-size: 36px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .deliver-card p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 20px;
+        }
+
+        .deliver-card a {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #fff;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            padding-bottom: 4px;
+            display: inline-block;
+        }
+
+        /* ===== INDUSTRIES ===== */
+        .industries-section {
+            background: #f0efed;
+            padding: 80px 48px;
+        }
+
+        .industries-section .section-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #999;
+            margin-bottom: 12px;
+        }
+
+        .industries-section h2 {
+            font-size: 42px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            letter-spacing: -1px;
+        }
+
+        .industries-section .section-desc {
+            font-size: 15px;
+            color: #666;
+            margin-bottom: 48px;
+            max-width: 500px;
+        }
+
+        .industries-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0;
+        }
+
+        .industry-card {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+        }
+
+        .industry-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .industry-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .industry-card .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+            display: flex;
+            align-items: flex-end;
+            padding: 24px;
+            transition: background 0.3s;
+        }
+
+        .industry-card:hover .overlay {
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .industry-card .overlay h3 {
+            font-size: 22px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: #fff;
+            letter-spacing: 2px;
+        }
+
+        /* ===== AI SECTION ===== */
+        .ai-section {
+            background: #f0efed;
+            padding: 80px 48px;
+        }
+
+        .ai-section h2 {
+            font-size: 42px;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+
+        .ai-section .section-desc {
+            font-size: 15px;
+            color: #666;
+            max-width: 600px;
+            line-height: 1.7;
+            margin-bottom: 48px;
+        }
+
+        .ai-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .ai-card {
+            position: relative;
+            overflow: hidden;
+            background: #222;
+            aspect-ratio: 4/3;
+        }
+
+        .ai-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+
+        .ai-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .ai-card .card-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 24px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: #fff;
+        }
+
+        .ai-card h3 {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .ai-card p {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .ai-card a {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #fff;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+            padding-bottom: 2px;
+        }
+
+        /* ===== CASE STUDIES ===== */
+        .casestudies-section {
+            background: #f0efed;
+            padding: 80px 48px;
+        }
+
+        .casestudies-section .section-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #999;
+            margin-bottom: 16px;
+        }
+
+        .casestudies-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .case-card {
+            position: relative;
+            overflow: hidden;
+            background: #ccc;
+            min-height: 400px;
+        }
+
+        .case-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            inset: 0;
+            transition: transform 0.6s;
+        }
+
+        .case-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .case-card .card-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 32px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+            color: #fff;
+        }
+
+        .case-card .tag {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 8px;
+        }
+
+        .case-card h3 {
+            font-size: 24px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+
+        .case-card p {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .case-card a {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #fff;
+        }
+
+        /* ===== FOOTER ===== */
+        .site-footer {
+            background: #000;
+            color: #fff;
+            padding: 80px 48px 40px;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .footer-brand .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand .footer-logo svg {
+            width: 40px;
+            height: 40px;
+        }
+
+        .footer-brand .footer-logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.15;
+        }
+
+        .footer-brand .footer-logo-text .brand-name {
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #fff;
+        }
+
+        .footer-brand .footer-logo-text .brand-tagline {
+            font-size: 7px;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .footer-talk-btn {
+            display: inline-block;
+            background: #fff;
+            color: #000;
+            font-size: 16px;
+            font-weight: 700;
+            padding: 18px 40px;
+            transition: background 0.3s;
+        }
+
+        .footer-talk-btn:hover {
+            background: #e0e0e0;
+        }
+
+        .footer-nav {
+            padding-top: 10px;
+        }
+
+        .footer-nav a {
+            display: block;
+            font-size: 22px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: #fff;
+            letter-spacing: 1px;
+            padding: 6px 0;
+            transition: color 0.3s;
+        }
+
+        .footer-nav a:hover {
+            color: #999;
+        }
+
+        .footer-legal {
+            padding-top: 10px;
+        }
+
+        .footer-legal a {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.6);
+            padding: 4px 0;
+            transition: color 0.3s;
+        }
+
+        .footer-legal a:hover {
+            color: #fff;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: flex-end;
+            gap: 24px;
+            padding-top: 20px;
+        }
+
+        .footer-bottom a {
+            font-size: 13px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.6);
+            transition: color 0.3s;
+        }
+
+        .footer-bottom a:hover {
+            color: #fff;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .whitepaper-banner {
+                flex-direction: column;
+                gap: 30px;
+                padding: 40px 24px;
+            }
+
+            .whitepaper-items {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .intro-section {
+                grid-template-columns: 1fr;
+                padding: 60px 24px;
+            }
+
+            .deliver-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .industries-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .ai-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .casestudies-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-overlay-right {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .site-header {
+                padding: 16px 20px;
+            }
+
+            .site-header.scrolled {
+                padding: 12px 20px;
+            }
+
+            .hero-content h1 {
+                font-size: 36px;
+            }
+
+            .intro-left h2 {
+                font-size: 36px;
+            }
+
+            .deliver-header h2 {
+                font-size: 28px;
+            }
+
+            .industries-section h2 {
+                font-size: 28px;
+            }
+
+            .industries-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-main-links a {
+                font-size: 28px;
+            }
+
+            .nav-overlay-left {
+                padding: 40px 24px;
+            }
+
+            .contact-btn-fixed {
+                right: 20px;
+                padding: 14px 20px;
+                font-size: 11px;
+            }
+
+            .site-footer {
+                padding: 40px 24px 24px;
+            }
+
+            .footer-nav a {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="site-header" id="siteHeader">
+        <a href="/" class="header-logo">
+            <svg viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="50" height="50" fill="white" />
+                <path d="M12 38V12h18v5H18v6h10v5H18v10H12z" fill="#000" />
+                <path d="M30 12l8 0v26h-6V18h-2v-6z" fill="#000" />
+            </svg>
+            <div class="header-logo-text">
+                <span class="brand-name">Image Foundry</span>
+                <span class="brand-tagline">Persuasive CGI</span>
+            </div>
+        </a>
+        <div class="header-right">
+            <a href="tel:01613021580" class="header-phone">0161 302 1580</a>
+            <button class="burger-btn" id="burgerBtn" aria-label="Open menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- CONTACT US FIXED BUTTON -->
+    <a href="https://www.imagefoundry.co.uk/contact-us/" class="contact-btn-fixed" id="contactFixed">Contact Us</a>
+
+    <!-- ===== NAV OVERLAY ===== -->
+    <div class="nav-overlay" id="navOverlay">
+        <button class="close-btn" id="closeNav" aria-label="Close menu">&times;</button>
+        <div class="nav-overlay-left">
+            <nav class="nav-main-links">
+                <a href="https://www.imagefoundry.co.uk/about-us/">About</a>
+                <a href="https://www.imagefoundry.co.uk/#pills-industries">Your Industry</a>
+                <a href="https://www.imagefoundry.co.uk/work/">Case Studies</a>
+                <a href="https://www.imagefoundry.co.uk/insights/">Insights</a>
+                <a href="https://www.imagefoundry.co.uk/process/">Our Process</a>
+                <a href="https://www.imagefoundry.co.uk/contact-us/">Contact Us</a>
+            </nav>
+            <div class="nav-sub-links">
+                <a href="https://www.imagefoundry.co.uk/privacy-policy/privacy-policy/">Privacy policy</a>
+            </div>
+            <div class="nav-social">
+                <a href="https://www.instagram.com/imagefoundrystudios/">Instagram</a>
+                <a href="https://www.linkedin.com/company/image-foundry-studios/">LinkedIn</a>
+            </div>
+        </div>
+        <div class="nav-overlay-right">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDy_2bkO4jJHzcHPP80X3yBSshpHvwrmxdZbuNDdo_J6zoSbcR0GQ60pMqJINA2mnQyLgGEC5Tm5-yYXfAYiQh55vGw5NTtV_YoNVGdclwvAEMJ9Co_PxlQosbXfqiwSjAGVE7e-kC6l7k45BWaJ79xidXBp-dtwfMZFwWStZL-aX84RycADq2poVZuRewpYeZ7A1zdXc5ziWAffZeHO_EAdg_1zbf5Yc046tfYpaiuAyTlyllh_yoOTqEzdXcCZ5IN81y0mO3ocnTf"
+                alt="CGI interior" />
+        </div>
+    </div>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+        <div class="hero-bg">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1GdBFqQJGcEdX92sjOmMAnGUATLuv7SJQpRzsTI8_rXM4XyqTdOy-mU1OsH0dK8X8fx9u1SNZfP61SZvzi_wyKq9hT0KHxho3U7H3TfTg-zrWBx44geUMwoCuNCAeO7UlrhVOnPkGpfWfJVFyPXMlXx1yk8ZX7SeGFhoMPHj-yGCOqeKd715c1zOret8K84_YgmYAfC4h7cg7BTHzWjO2xFVtIQezdn_XmG89sdgJ2Tq2D2TmqLCn2fZyptEZY7lJFSTzVVRGplsB"
+                alt="CGI interior dining and living space" />
+        </div>
+        <div class="hero-content">
+            <h1>Smarter, Faster, Better CGI</h1>
+        </div>
+        <div class="hero-scroll">
+            Scroll down
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6" />
+            </svg>
+        </div>
+    </section>
+
+    <!-- ===== WHITEPAPER BANNER ===== -->
+    <section class="whitepaper-banner">
+        <div>
+            <h2>Our New Whitepaper</h2>
+            <p>Our in-depth guide to marketing new-build property has arrived.</p>
+        </div>
+        <div class="whitepaper-items">
+            <div class="whitepaper-item">
+                <span class="num">01</span>
+                <p>Visual marketing strategies for successful property listings.</p>
+            </div>
+            <div class="whitepaper-item">
+                <span class="num">02</span>
+                <p>A cheat sheet to the most successful images and media to market property.</p>
+            </div>
+            <div class="whitepaper-item">
+                <span class="num">03</span>
+                <p>Real stats, from real home buyers - built on detailed questionnaires and interviews.</p>
+            </div>
+        </div>
+        <a href="https://www.imagefoundry.co.uk/test-landing-page-4" class="whitepaper-cta">Download</a>
+    </section>
+
+    <!-- ===== INTRO / WHAT WE DO ===== -->
+    <section class="intro-section" id="content">
+        <div class="intro-left">
+            <p class="label">Image Foundry - Manchester</p>
+            <p class="sub-label">What We Do</p>
+            <h2>Creative<br /><span>CGI.</span><br />Crafted For Impact</h2>
+        </div>
+        <div class="intro-right">
+            <p>We are a multi award-winning studio that creates results-driven content to allow you to communicate your
+                vision through CGI Images and Animation. Crafted through real consumer insight, our CGI works are not
+                only renowned globally for their unmatched creative direction, yet their intrinsic underlying strategies
+                that connect and speak to your audiences to drive curiosity, engagement and conversion.</p>
+        </div>
+    </section>
+
+    <!-- ===== WHAT WE DELIVER ===== -->
+    <section class="deliver-section">
+        <div class="deliver-header">
+            <div>
+                <h2>What We Deliver</h2>
+                <p>Our CGI helps you market your products more effectively, turning concepts into tangible scenes that
+                    will resonate with your customers.</p>
+            </div>
+            <a href="https://www.imagefoundry.co.uk/service/cgi-services/">Find out more</a>
+        </div>
+        <div class="deliver-grid">
+            <div class="deliver-card">
+                <h3>Image</h3>
+                <p>High-quality CGI Stills created with detail, realism, and purpose. Perfect for product marketing,
+                    property brochures, print campaigns, and digital use.</p>
+                <a href="https://www.imagefoundry.co.uk/service/cgi-services/">Find out more</a>
+            </div>
+            <div class="deliver-card">
+                <h3>Video</h3>
+                <p>Cinematic, story-driven CGI animations that bring your product or space to life and accelerate
+                    understand and decision making.</p>
+                <a href="https://www.imagefoundry.co.uk/video-service/">Find out more</a>
+            </div>
+            <div class="deliver-card">
+                <h3>Interactive</h3>
+                <p>Immersive CGI content that invites users to explore, engage, and interact from virtual walkthroughs
+                    to dynamic 3D product tools.</p>
+                <a href="https://www.imagefoundry.co.uk/interactive/">Find out more</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== INDUSTRIES ===== -->
+    <section class="industries-section">
+        <p class="section-label">Industries</p>
+        <h2>Industries</h2>
+        <p class="section-desc">Explore the industries Image Foundry are transforming.</p>
+        <div class="industries-grid">
+            <a href="https://www.imagefoundry.co.uk/industry/interiors/" class="industry-card">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJzTDhf_lWJ8sI2O3w5FyLcfylDe5Aq5YYz0O1AP0SJY0a3Ow_WTdnwySVLzaJphjAFkq7l_Peo-VCOSItuGBUBfn7HHARWVDPOwjcwWEstVCyzb6D8p1jNQX84JznlVE5iQ_42sCccMjqG7ySctEJkpRaXDeQZQShyHpwEhM9zXUoirwhl5UT3thAXxT9WzhORtRm3yDSmYbbZBE9G5Lb3mB-tQ3W8ctroN0heta1shRG8KnCZ9mSsj1dAA1qM8v2OP43gz4pykwE"
+                    alt="Interiors" />
+                <div class="overlay">
+                    <h3>Interiors</h3>
+                </div>
+            </a>
+            <a href="https://www.imagefoundry.co.uk/industry/bathrooms/" class="industry-card">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRmdkslRmJpHFxvfIxjIPlP2pYbyRRa1zaHeVfKLN7drTXN2OMHDJ6UQvY5EjKxKZGfEgjl5OD_g6x3jfyeOyQ-bVdzLoaGhCVHQIJd_gqS6pGt_zllNo_YpXZW7RdPAa6sDg8hypVBdGtgCOfrlK9dUjeQuHMINhb7YtxwiHjfmcPDOxQvKjg1bv_fs9ounZYJ1ZsC9UMBbAO4bSkmP0gz5-hNA6wKtOaofdBvM1Xeg1WWlPaird3bMk7yeF6r0zzADGJc7MQqUQF"
+                    alt="Bathrooms" />
+                <div class="overlay">
+                    <h3>Bathrooms</h3>
+                </div>
+            </a>
+            <a href="https://www.imagefoundry.co.uk/industry/product/" class="industry-card">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGsEXV8XGBq-PD5P8GjKUhN0AnxZbt9gajTKTLKIJSo1XUn7Yd_IyTzxEx4ucRDP3x0wsjBGgofYhPYJ2oOj9RsfzKazLR1GLBLGqs93EtICGXgrRI9jxDH6Iqe5c-dyM8JXUXBeSStcvPlsZoiuT88WdLxBkn5vekcrhd1bXJIOk17bO5wVP5AlmiVso9qB2Eixb07vw7v5gFhrLrm_argloK2DiNEbXlzcOeC67FLuihghXTsCAEbcVVYk142pS_evdw4a9STLuo"
+                    alt="Products" />
+                <div class="overlay">
+                    <h3>Products</h3>
+                </div>
+            </a>
+            <a href="https://www.imagefoundry.co.uk/industry/kitchen/" class="industry-card">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEv0L__MCY1VP8psgWCdzfBTDAlFYY76U2y2GkzOKk1-KQ0_UzNF3twrbgZyAdHgx5vwoXtu4khLsZXogKiuFCAoQ3lDJro4YYS2q_A43rsfdQISR0cRwQf75uQqt1j6TtqseUIjz2mflne16WQ3gDgFfSuu4eVZOmdipELHA7jWO59idQKOm_TbYOjT1KttS1SbjjN0pj3BTlflheJbVNp3VTaC0nZJP3Dt_aE3gXcrh52ofrKWwMOpmew-cMfnIOQLUaT4OlsFkr"
+                    alt="Kitchens" />
+                <div class="overlay">
+                    <h3>Kitchens</h3>
+                </div>
+            </a>
+            <a href="https://www.imagefoundry.co.uk/industry/bedrooms/" class="industry-card">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWRgplB6zkVU6MFOyLr4cFR3d0Bj4qQiH_9SgaDko39C4uhsrAB9fIkAvL2Zl2SMjdwkMAYPXAHjzID8d2ero02KMo4pI3bgKV0khg6TLRWt6EuCC-52lyGBvET0T20m6BpKC18tThNZvou3CAeybqSsuYlNn35Z9WUcL_SnqUdpDk0xHkVM4V11hqhDwJ0b_5AtUvTn8FGJ0auQhgLY1c1WnVQxKfLwj2wR7ElbqnPFtfBtKVxyIk43vnu62ax4xOylJXttXmtugT"
+                    alt="Bedrooms" />
+                <div class="overlay">
+                    <h3>Bedrooms</h3>
+                </div>
+            </a>
+            <a href="https://www.imagefoundry.co.uk/industry/property/" class="industry-card">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZtjwqlh43aHr7ksp_RLAOshQNR_f6XawS9_GN_rVMdK_UJwKAZ7kHAtAYpxQNyEXWkv4gwypBmKDXcmlZDqa78NQO2LW5rFHzGVHUbvB-wl5-w0ByFzAFA9In7vztWTqXF9BCHY6KsHUCaSwkwJoaMq5c7o2-9fICfHMQZzCVTJzz61UCPdFJgspVitQhHRqDN6yfwpA0SvBhSdkel-5RYJLlbiLFDGF6KowzCzbvkCVYTTUT82jRi8POFmJSQkvrBMxDoK3HP1Qo"
+                    alt="Property" />
+                <div class="overlay">
+                    <h3>Property</h3>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- ===== AI SECTION ===== -->
+    <section class="ai-section">
+        <h2>AI Extending The Human Reach.</h2>
+        <p class="section-desc">Explore AI tools that blend seamlessly into your workflow, empowering you to create more
+            efficiently. From transforming spoken ideas into text to enabling hands-free control, these innovations
+            enhance your natural abilities.</p>
+        <div class="ai-grid">
+            <div class="ai-card">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMy6Tm_j2EWc88TGoksuRybMPrEdMbO4H06gk181GyEyzQEVQMFZlX1LeMmkK0UoyVQs5rvnI0EVqcdxNhBQzsHNhOtse2-H8OPcLfka75Tn3U3nfzX90jd9WfbmwEmE7rA9m2sP6fyIPurDkKxqMOXShpjfnIgENjfA7P70TgRTCkKbEBenxTByRB3Oahv7l0Pc6-jMQb9unq4VN4aWtlxGQCEZ6mOo7xhzY1fHEjXgdIFhnkhbQ7R9ipMdlzDCPCUDE-eejn51Ac"
+                    alt="Adding People to Imagery" />
+                <div class="card-content">
+                    <h3>Adding People to Imagery</h3>
+                    <p>We can add people to imagery using AI and it's amazing! Let's take a look at how it compares with
+                        other techniques.</p>
+                    <a href="https://www.imagefoundry.co.uk/labs/adding-people-to-imagery/">Explore now</a>
+                </div>
+            </div>
+            <div class="ai-card">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiIjW7Xk1cS9Xg0xImjc-2M4bflbtbXThhnr_2LOPoPSvdTCeLYGMWGnOL6JZLrP2nFqJOEX9QAz_VqHCm5-1vDrnH2MwM4U2YeVjBJG0eLgx2Zp94fm3QcfkpMBcYUMr1KXFGUvq5U26pcZ1QxsamLj4DuExPXScxr69Mg5dh92R6COD9bAENCQ7zcVFF2QbkxV4iG_mIe5tB5e33W1GjT0bQGTNDBdWkjO9CLiAF0vAMdAx2zezHDNlsmZlpJu-zhmz1_fGZP4uu"
+                    alt="Dynamic Stills" />
+                <div class="card-content">
+                    <h3>Dynamic Stills: What are they?</h3>
+                    <p>Create motion from a single still image. Breath life into a static scene.</p>
+                    <a href="https://www.imagefoundry.co.uk/labs/dynamic-stills-what-are-they/">Explore now</a>
+                </div>
+            </div>
+            <div class="ai-card">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtUqHu-GT9A6Ero8_AIt84-ivAcfg0C2b0T-OlHoGxMwSYVRg9nVjdLMX6H_DM1UoRGmCfl68TekAEmDjlCJASQEa2aG84ZXBrZRlMURASvvFFw_KOJOnaeomKl4vpn6AoVJgiCJhXNpD0NQsP0LdoGGlTPrN8p4NUInekxzdyzNB8YUvz984s35LTBVSEBfQQSH1ANFf7SIii9ADOVetbV27fPZLuzCQD8KX2Ks6t0mGxB6MT0mVY7R_IMk11vn-VvgzmArLKia7a"
+                    alt="People in CGI Videos" />
+                <div class="card-content">
+                    <h3>Bringing People to Life in CGI Videos</h3>
+                    <p>Take a CG-only room set. Add people. Add a gentle camera pan. Suddenly the scene feels alive!</p>
+                    <a href="https://www.imagefoundry.co.uk/labs/bringing-people-to-life-in-cgi-video/">Explore now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CASE STUDIES ===== -->
+    <section class="casestudies-section">
+        <p class="section-label">Case Studies</p>
+        <div class="casestudies-grid">
+            <a href="https://www.imagefoundry.co.uk/case-study/cgi-stills-for-forshaws-clippers-quay-development-image-foundry/"
+                class="case-card">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDy_2bkO4jJHzcHPP80X3yBSshpHvwrmxdZbuNDdo_J6zoSbcR0GQ60pMqJINA2mnQyLgGEC5Tm5-yYXfAYiQh55vGw5NTtV_YoNVGdclwvAEMJ9Co_PxlQosbXfqiwSjAGVE7e-kC6l7k45BWaJ79xidXBp-dtwfMZFwWStZL-aX84RycADq2poVZuRewpYeZ7A1zdXc5ziWAffZeHO_EAdg_1zbf5Yc046tfYpaiuAyTlyllh_yoOTqEzdXcCZ5IN81y0mO3ocnTf"
+                    alt="Clippers Quay" />
+                <div class="card-content">
+                    <p class="tag">Case Studies</p>
+                    <h3>Attracting investors for a landmark residential development in Manchester</h3>
+                    <span>Read more</span>
+                </div>
+            </a>
+            <a href="https://www.imagefoundry.co.uk/insights/image-foundry-at-20-new-look-new-focus/" class="case-card">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGsEXV8XGBq-PD5P8GjKUhN0AnxZbt9gajTKTLKIJSo1XUn7Yd_IyTzxEx4ucRDP3x0wsjBGgofYhPYJ2oOj9RsfzKazLR1GLBLGqs93EtICGXgrRI9jxDH6Iqe5c-dyM8JXUXBeSStcvPlsZoiuT88WdLxBkn5vekcrhd1bXJIOk17bO5wVP5AlmiVso9qB2Eixb07vw7v5gFhrLrm_argloK2DiNEbXlzcOeC67FLuihghXTsCAEbcVVYk142pS_evdw4a9STLuo"
+                    alt="Image Foundry at 20" />
+                <div class="card-content">
+                    <p class="tag">Insights</p>
+                    <h3>Image Foundry at 20: new look, new focus</h3>
+                    <p>After 20 years, we're releasing a new-look Image Foundry, with a new website and insights
+                        section...</p>
+                    <span>Read more</span>
+                </div>
+            </a>
+            <a href="https://www.imagefoundry.co.uk/case-study/brochure-cgi-for-famous-brand/" class="case-card">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEv0L__MCY1VP8psgWCdzfBTDAlFYY76U2y2GkzOKk1-KQ0_UzNF3twrbgZyAdHgx5vwoXtu4khLsZXogKiuFCAoQ3lDJro4YYS2q_A43rsfdQISR0cRwQf75uQqt1j6TtqseUIjz2mflne16WQ3gDgFfSuu4eVZOmdipELHA7jWO59idQKOm_TbYOjT1KttS1SbjjN0pj3BTlflheJbVNp3VTaC0nZJP3Dt_aE3gXcrh52ofrKWwMOpmew-cMfnIOQLUaT4OlsFkr"
+                    alt="Ideal Standard" />
+                <div class="card-content">
+                    <p class="tag">Case Studies</p>
+                    <h3>Brochure CGI stills for Ideal Standard</h3>
+                    <span>Read more</span>
+                </div>
+            </a>
+            <a href="https://www.imagefoundry.co.uk/insights/research-how-property-marketers-use-social-media/"
+                class="case-card">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWRgplB6zkVU6MFOyLr4cFR3d0Bj4qQiH_9SgaDko39C4uhsrAB9fIkAvL2Zl2SMjdwkMAYPXAHjzID8d2ero02KMo4pI3bgKV0khg6TLRWt6EuCC-52lyGBvET0T20m6BpKC18tThNZvou3CAeybqSsuYlNn35Z9WUcL_SnqUdpDk0xHkVM4V11hqhDwJ0b_5AtUvTn8FGJ0auQhgLY1c1WnVQxKfLwj2wR7ElbqnPFtfBtKVxyIk43vnu62ax4xOylJXttXmtugT"
+                    alt="Social media research" />
+                <div class="card-content">
+                    <p class="tag">Insights</p>
+                    <h3>Research: How property marketers use social media</h3>
+                    <p>Instagram is the most popular social media platform for property marketers in 2021.</p>
+                    <span>Read more</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <svg viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="50" height="50" fill="white" />
+                        <path d="M12 38V12h18v5H18v6h10v5H18v10H12z" fill="#000" />
+                        <path d="M30 12l8 0v26h-6V18h-2v-6z" fill="#000" />
+                    </svg>
+                    <div class="footer-logo-text">
+                        <span class="brand-name">Image Foundry</span>
+                        <span class="brand-tagline">Persuasive CGI</span>
+                    </div>
+                </div>
+                <a href="https://www.imagefoundry.co.uk/contact-us/" class="footer-talk-btn">Let's talk</a>
+            </div>
+            <div class="footer-nav">
+                <a href="https://www.imagefoundry.co.uk/about-us/">Who We Are</a>
+                <a href="https://www.imagefoundry.co.uk/insights/">Insights</a>
+                <a href="https://www.imagefoundry.co.uk/process/">Our Process</a>
+                <a href="https://www.imagefoundry.co.uk/contact-us/">Contact Us</a>
+            </div>
+            <div class="footer-legal">
+                <a href="https://www.imagefoundry.co.uk/privacy-policy/privacy-policy/">Privacy</a>
+                <a href="#">Cookies</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <a href="https://www.instagram.com/imagefoundrystudios/">Instagram</a>
+            <a href="https://www.linkedin.com/company/image-foundry-studios/">LinkedIn</a>
+        </div>
+    </footer>
+
+    <script>
+        // Sticky header behavior
+        const header = document.getElementById('siteHeader');
+        const contactBtn = document.getElementById('contactFixed');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) {
+                header.classList.add('scrolled');
+                contactBtn.classList.add('visible');
+            } else {
+                header.classList.remove('scrolled');
+                contactBtn.classList.remove('visible');
+            }
+        });
+
+        // Burger menu toggle
+        const burgerBtn = document.getElementById('burgerBtn');
+        const navOverlay = document.getElementById('navOverlay');
+        const closeNav = document.getElementById('closeNav');
+        burgerBtn.addEventListener('click', () => {
+            navOverlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        });
+        closeNav.addEventListener('click', () => {
+            navOverlay.classList.remove('open');
+            document.body.style.overflow = '';
+        });
+
+        // Smooth scroll for hero scroll arrow
+        document.querySelector('.hero-scroll').addEventListener('click', () => {
+            document.querySelector('.whitepaper-banner').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+
+</html>
